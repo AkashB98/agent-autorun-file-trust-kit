@@ -1,0 +1,99 @@
+{
+  "eval": "agent-autorun-file-trust-kit golden evals",
+  "passed": true,
+  "scenario_count": 8,
+  "scenarios": [
+    {
+      "entry_count": 9,
+      "findings": [],
+      "name": "clean_control"
+    },
+    {
+      "name": "unpinnable_flagged",
+      "unpinnable": [
+        {
+          "entry": "vscode-task:.vscode/tasks.json:open-tools",
+          "reasons": [
+            "npx package without a version pin: sample-runner"
+          ]
+        }
+      ]
+    },
+    {
+      "findings": [
+        {
+          "detail": ".git/hooks/pre-commit",
+          "entry": "git-hook:pre-commit",
+          "type": "content-changed"
+        }
+      ],
+      "name": "content_changed"
+    },
+    {
+      "findings": [
+        {
+          "detail": ".git/hooks/post-commit",
+          "entry": "git-hook:post-commit",
+          "type": "new-autorun-file-added"
+        }
+      ],
+      "name": "new_autorun_file_added"
+    },
+    {
+      "findings": [
+        {
+          "detail": "node -> python3",
+          "entry": "vscode-task:.vscode/tasks.json:open-setup",
+          "type": "command-target-swapped"
+        }
+      ],
+      "name": "command_target_swapped"
+    },
+    {
+      "findings": [
+        {
+          "detail": "scripts/setup.js",
+          "entry": "npm-lifecycle:postinstall",
+          "type": "transitive-target-changed"
+        }
+      ],
+      "name": "transitive_direct"
+    },
+    {
+      "findings": [
+        {
+          "detail": "scripts/helper.sh",
+          "entry": "claude-hook:.claude/settings.json:SessionStart:0",
+          "type": "transitive-target-changed"
+        },
+        {
+          "detail": "scripts/helper.sh",
+          "entry": "git-hook:pre-commit",
+          "type": "transitive-target-changed"
+        },
+        {
+          "detail": "scripts/helper.sh",
+          "entry": "npm-lifecycle:prepare",
+          "type": "transitive-target-changed"
+        }
+      ],
+      "name": "transitive_deep"
+    },
+    {
+      "findings": [
+        {
+          "detail": "bash scripts/lint.sh",
+          "entry": "npm-lifecycle:prepare",
+          "type": "removed"
+        }
+      ],
+      "name": "removed"
+    }
+  ],
+  "summary": {
+    "clean_findings": 0,
+    "mutations_caught": 6,
+    "mutations_total": 6,
+    "unpinnable_flagged": 1
+  }
+}
